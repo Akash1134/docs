@@ -11,11 +11,8 @@ import processUpcomingChanges from './utils/process-upcoming-changes.js'
 import processSchemas from './utils/process-schemas.js'
 import { prependDatedEntry, createChangelogEntry } from './build-changelog.js'
 
-const graphqlDataDir = path.join(process.cwd(), 'data/graphql')
-const graphqlStaticDir = path.join(process.cwd(), 'src/graphql/data')
-const dataFilenames = JSON.parse(
-  await fs.readFile(path.join(process.cwd(), './src/graphql/scripts/utils/data-filenames.json')),
-)
+const graphqlStaticDir = 'src/graphql/data'
+const dataFilenames = JSON.parse(await fs.readFile('src/graphql/scripts/utils/data-filenames.json'))
 
 // check for required PAT
 if (!process.env.GITHUB_TOKEN) {
@@ -30,14 +27,12 @@ async function main() {
   for (const version of versionsToBuild) {
     // Get the relevant GraphQL name  for the current version
     // For example, free-pro-team@latest corresponds to dotcom,
-    // enterprise-server@2.22 corresponds to ghes-2.22,
-    // and github-ae@latest corresponds to ghae
+    // enterprise-server@2.22 corresponds to ghes-2.22.
     const graphqlVersion = allVersions[version].openApiVersionName
 
     // 1. UPDATE PREVIEWS
     const previewsPath = getDataFilepath('previews', graphqlVersion)
     const safeForPublicPreviews = yaml.load(await getRemoteRawContent(previewsPath, graphqlVersion))
-    await updateFile(previewsPath, yaml.dump(safeForPublicPreviews))
     const previewsJson = processPreviews(safeForPublicPreviews)
     await updateStaticFile(
       previewsJson,
@@ -57,10 +52,10 @@ async function main() {
 
     // 3. UPDATE SCHEMAS
     // note: schemas live in separate files per version
-    const schemaPath = getDataFilepath('schemas', graphqlVersion)
-    const previousSchemaString = await fs.readFile(schemaPath, 'utf8')
-    const latestSchema = await getRemoteRawContent(schemaPath, graphqlVersion)
-    await updateFile(schemaPath, latestSchema)
+    const previewFilePath = getDataFilepath('schemas', graphqlVersion)
+    const previousSchemaString = await fs.readFile(previewFilePath, 'utf8')
+    const latestSchema = await getRemoteRawContent(previewFilePath, graphqlVersion)
+    await updateFile(previewFilePath, latestSchema)
     const schemaJsonPerVersion = await processSchemas(latestSchema, safeForPublicPreviews) // This is slow!
     await updateStaticFile(
       schemaJsonPerVersion,
@@ -116,28 +111,22 @@ async function getRemoteRawContent(filepath, graphqlVersion) {
 
 // find the relevant filepath in src/graphql/scripts/util/data-filenames.json
 function getDataFilepath(id, graphqlVersion) {
-  const versionType = getVersionType(graphqlVersion)
+  const versionType = getVersionName(graphqlVersion)
 
   // for example, dataFilenames['schema']['ghes'] = schema.docs-enterprise.graphql
   const filename = dataFilenames[id][versionType]
 
-  // dotcom files live at the root of data/graphql
-  // non-dotcom files live in data/graphql/<version_subdir>
-  const dataSubdir = graphqlVersion === 'fpt' ? '' : graphqlVersion
-
-  return path.join(graphqlDataDir, dataSubdir, filename)
+  return path.join(graphqlStaticDir, graphqlVersion, filename)
 }
 
 async function getBranchAsRef(options, graphqlVersion, branch = false) {
-  const versionType = getVersionType(graphqlVersion)
+  const versionType = getVersionName(graphqlVersion)
   const defaultBranch = 'master'
 
   const branches = {
     fpt: defaultBranch,
     ghec: defaultBranch,
     ghes: `enterprise-${graphqlVersion.replace('ghes-', '')}-release`,
-    // TODO confirm the below is accurate after the release branch is created
-    ghae: 'github-ae-release',
   }
 
   // the first time this runs, it uses the branch found for the version above
@@ -158,8 +147,8 @@ async function getBranchAsRef(options, graphqlVersion, branch = false) {
 }
 
 // given a GraphQL version like `ghes-2.22`, return `ghes`;
-// given a GraphQL version like `ghae` or `dotcom`, return as is
-function getVersionType(graphqlVersion) {
+// given a GraphQL version like `dotcom`, return as is
+function getVersionName(graphqlVersion) {
   return graphqlVersion.split('-')[0]
 }
 

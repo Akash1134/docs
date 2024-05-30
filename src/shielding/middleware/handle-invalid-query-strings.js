@@ -29,6 +29,12 @@ const RECOGNIZED_KEYS_BY_ANY = new Set([
   'query',
   // The drop-downs on "Webhook events and payloads"
   'actionType',
+  // Used by the tracking middleware
+  'ghdomain',
+  // UTM campaign tracking
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
 ])
 
 export default function handleInvalidQuerystrings(req, res, next) {
@@ -76,7 +82,22 @@ export default function handleInvalidQuerystrings(req, res, next) {
     const badKeylessQuery =
       rootHomePage && keys.length === 1 && keys[0].length === 8 && !query[keys[0]]
 
-    if (keys.length >= MAX_UNFAMILIAR_KEYS_REDIRECT || badKeylessQuery) {
+    // It's still a mystery why these requests happen but we've seen large
+    // number of requests that have a very long URL-encoded query string
+    // that starts with 'tool' but doesn't have any value.
+    // For example
+    //   ?tool%25252525253Dvisualstudio%252525253D%2525252526tool%25252525...
+    //   ...3Dvscode%2525253D%25252526tool%2525253Dvscode%25253D%252526tool...
+    //   ...%25253Dvimneovim%253D%2526tool%253Djetbrains%3D%26tool%3Djetbrains=&
+    // Let's shield against those by removing them.
+    const badToolsQuery = keys.some((key) => key.startsWith('tool%') && !query[key])
+
+    if (keys.length >= MAX_UNFAMILIAR_KEYS_REDIRECT || badKeylessQuery || badToolsQuery) {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn(
+          'Redirecting because of a questionable query string, see https://github.com/github/docs/blob/main/src/shielding/README.md',
+        )
+      }
       defaultCacheControl(res)
       const sp = new URLSearchParams(query)
       keys.forEach((key) => sp.delete(key))

@@ -45,6 +45,8 @@ In addition to licensed seats, your bill may include other charges, such as {% d
 
 ## People that consume a license
 
+{% data reusables.enterprise-managed.repo-collaborators-note %}
+
 {% ifversion fpt %}
 
 {% data variables.product.company_short %} bills for the following people:
@@ -97,7 +99,7 @@ If your enterprise does not use {% data variables.product.prodname_emus %}, you 
 {% data variables.product.company_short %} does not bill for any of the following accounts:
 
 - {% data variables.enterprise.prodname_managed_users_caps %} that are suspended
-- Enterprise owners who are not a member or owner of at least one organization in the enterprise
+- Enterprise owners who are not a member or owner of at least one organization in the enterprise, except for the user who set up the enterprise
 - Enterprise billing managers
 - Billing managers for individual organizations
 - Anyone with a pending invitation to become a billing manager
@@ -108,11 +110,11 @@ If your enterprise does not use {% data variables.product.prodname_emus %}, you 
 
 ### Accounts that consume a license on {% data variables.product.prodname_ghe_server %}
 
-Each user account on {% data variables.product.prodname_ghe_server %} consumes a seat.
+After a user successfully authenticates to a {% data variables.product.prodname_ghe_server %} instance for the first time, the user consumes a seat.
 
 Suspended users are not counted when calculating the number of licensed users consuming seats. For more information, see "[Suspending and unsuspending users]({% ifversion not ghes %}/enterprise-server@latest{% endif %}/admin/user-management/managing-users-in-your-enterprise/suspending-and-unsuspending-users){% ifversion not ghes %}" in the {% data variables.product.prodname_ghe_server %} documentation.{% else %}."{% endif %}
 
-Dormant users do occupy a seat license. As such, you can choose to suspend dormant users to release user licenses. For more information, see "[Managing dormant users]({% ifversion not ghes %}/enterprise-server@latest{% endif %}/admin/user-management/managing-users-in-your-enterprise/managing-dormant-users){% ifversion not ghes %}" in the {% data variables.product.prodname_ghe_server %} documentation.{% else %}."{% endif %}
+Dormant users do occupy a seat license. Administrators can suspend dormant users to free licenses. For more information, see "[Managing dormant users]({% ifversion not ghes %}/enterprise-server@latest{% endif %}/admin/user-management/managing-users-in-your-enterprise/managing-dormant-users){% ifversion not ghes %}" in the {% data variables.product.prodname_ghe_server %} documentation.{% else %}."{% endif %}
 
 {% endif %}
 

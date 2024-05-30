@@ -1,5 +1,6 @@
 import fs from 'fs/promises'
 
+import { describe, expect, test } from 'vitest'
 import { glob } from 'glob'
 
 /*
@@ -14,6 +15,11 @@ const secureFiles = [
     name: 'Security hardening your deployments',
     path: 'content/actions/deployment/security-hardening-your-deployments/**',
     requiredCodeOwner: 'github/oidc',
+  },
+  {
+    name: 'RAI transparency note reusable directory',
+    path: 'data/reusables/rai',
+    requiredCodeOwner: 'github/legal-product',
   },
 ]
 

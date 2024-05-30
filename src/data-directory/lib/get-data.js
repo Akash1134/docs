@@ -17,6 +17,10 @@ const DEBUG_JIT_DATA_READS = Boolean(JSON.parse(process.env.DEBUG_JIT_DATA_READS
 // Having this is safer than trying to wrangle the translations to NOT
 // have them translated.
 const ALWAYS_ENGLISH_YAML_FILES = new Set(['data/variables/product.yml'])
+const ALWAYS_ENGLISH_MD_FILES = new Set([
+  'data/reusables/ssh/fingerprints.md',
+  'data/reusables/ssh/known_hosts.md',
+])
 
 // Returns all the things inside a directory
 export const getDeepDataByLanguage = memoize((dottedPath, langCode, dir = null) => {
@@ -93,11 +97,11 @@ export const getDataByLanguage = memoize((dottedPath, langCode) => {
   const { dir } = languages[langCode]
 
   try {
-    const value = getDataByDir(dottedPath, dir, languages.en.dir)
+    const value = getDataByDir(dottedPath, dir, languages.en.dir, langCode)
 
     // What could happens is that a new key has only been added to
     // the English data/ui.yml but hasn't been added to Japanese, but
-    // there nevertheless exists a Japanse `data/ui.yml`.
+    // there nevertheless exists a Japanese `data/ui.yml`.
     // Since getDataByDir() uses `get(dataObject, 'dott.ed.path')` it
     // will return `undefined` if it's not present.
     // If this happens, we can't rely on `err.code === 'ENOENT'` to
@@ -129,7 +133,7 @@ export const getDataByLanguage = memoize((dottedPath, langCode) => {
   }
 })
 
-function getDataByDir(dottedPath, dir, englishRoot) {
+function getDataByDir(dottedPath, dir, englishRoot, langCode) {
   const fullPath = ['data']
 
   // Using English here because it doesn't matter. We just want to
@@ -205,7 +209,10 @@ function getDataByDir(dottedPath, dir, englishRoot) {
           throw error
         }
       }
-      content = correctTranslatedContentStrings(content, englishContent, { dottedPath })
+      content = correctTranslatedContentStrings(content, englishContent, {
+        dottedPath,
+        code: langCode,
+      })
     }
     return content
   }
@@ -294,6 +301,14 @@ const getYamlContent = memoize((root, relPath, englishRoot) => {
 
 // The reason why this is memoized, is the same as for getYamlContent() above.
 const getMarkdownContent = memoize((root, relPath, englishRoot) => {
+  // Certain reusables we never want to be pulled from the translations.
+  // For example, certain reusables don't contain any English prose. Just
+  // facts like numbers or hardcoded key words.
+  // If this is the case, forcibly always draw from the English files.
+  if (ALWAYS_ENGLISH_MD_FILES.has(relPath)) {
+    root = englishRoot
+  }
+
   const fileContent = getFileContent(root, relPath, englishRoot)
   return matter(fileContent).content.trimEnd()
 })
