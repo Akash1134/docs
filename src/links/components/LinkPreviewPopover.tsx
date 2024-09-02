@@ -72,6 +72,7 @@ function getOrCreatePopoverGlobal() {
     // focus trapped
     wrapper.setAttribute('role', 'dialog')
     wrapper.setAttribute('aria-modal', 'true')
+    wrapper.setAttribute('aria-label', 'user hovercard')
     wrapper.setAttribute('aria-labelledby', TITLE_ID)
 
     // this extra element and its event listener are used to help us direct
@@ -97,6 +98,7 @@ function getOrCreatePopoverGlobal() {
     product.classList.add('color-fg-muted')
 
     const headingLink = document.createElement('a')
+    headingLink.style.textDecoration = 'underline'
     headingLink.href = ''
     // the id is necessary since we're intercepting natural focus order,
     // so when focus enters the topBumper, we'll manually move it to the link
