@@ -379,7 +379,7 @@ The following example will return the first 20 issues, pull requests, and draft 
 curl --request POST \
   --url https://api.github.com/graphql \
   --header 'Authorization: Bearer TOKEN' \
-  --data '{"query":"query{ node(id: \"PROJECT_ID\") { ... on ProjectV2 { items(first: 20) { nodes{ id fieldValues(first: 8) { nodes{ ... on ProjectV2ItemFieldTextValue { text field { ... on ProjectV2FieldCommon {  name }}} ... on ProjectV2ItemFieldDateValue { date field { ... on ProjectV2FieldCommon { name } } } ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2FieldCommon { name }}}}} content{ ... on DraftIssue { title body } ...on Issue { title assignees(first: 10) { nodes{ login }}} ...on PullRequest { title assignees(first: 10) { nodes{ login }}}}}}}}}"}'
+  --data '{"query":"query{ node(id: \"PROJECT_ID\") { ... on ProjectV2 { items(first: 20) { nodes{ id fieldValues(first: 8) { nodes{ ... on ProjectV2ItemFieldTextValue { text field { ... on ProjectV2FieldCommon { name }}} ... on ProjectV2ItemFieldDateValue { date field { ... on ProjectV2FieldCommon { name } } } ... on ProjectV2ItemFieldSingleSelectValue { name field { ... on ProjectV2FieldCommon { name }}}}} content{ ... on DraftIssue { title body } ...on Issue { title assignees(first: 10) { nodes{ login }}} ...on PullRequest { title assignees(first: 10) { nodes{ login }}}}}}}}}"}'
 ```
 
 {% endcurl %}
@@ -459,11 +459,8 @@ A project may contain items that a user does not have permission to view. In thi
 
 Use mutations to update projects. For more information, see "[AUTOTITLE](/graphql/guides/forming-calls-with-graphql#about-mutations)."
 
-{% note %}
-
-**Note:** You cannot add and update an item in the same call. You must use `addProjectV2ItemById` to add the item and then use `updateProjectV2ItemFieldValue` to update the item.
-
-{% endnote %}
+> [!NOTE]
+> You cannot add and update an item in the same call. You must use `addProjectV2ItemById` to add the item and then use `updateProjectV2ItemFieldValue` to update the item.
 
 ### Adding an item to a project
 
@@ -635,19 +632,16 @@ gh api graphql -f query='
 
 {% endcli %}
 
-{% note %}
-
-**Note:** You cannot use `updateProjectV2ItemFieldValue` to change `Assignees`, `Labels`, `Milestone`, or `Repository` because these fields are properties of pull requests and issues, not of project items. Instead, you may use the following mutations:
-
-* [addAssigneesToAssignable](/graphql/reference/mutations#addassigneestoassignable)
-* [removeAssigneesFromAssignable](/graphql/reference/mutations#removeassigneesfromassignable)
-* [addLabelsToLabelable](/graphql/reference/mutations#addlabelstolabelable)
-* [removeLabelsFromLabelable](/graphql/reference/mutations#removelabelsfromlabelable)
-* [updateIssue](/graphql/reference/mutations#updateissue)
-* [updatePullRequest](/graphql/reference/mutations#updatepullrequest)
-* [transferIssue](/graphql/reference/mutations#transferissue)
-
-{% endnote %}
+> [!NOTE]
+> You cannot use `updateProjectV2ItemFieldValue` to change `Assignees`, `Labels`, `Milestone`, or `Repository` because these fields are properties of pull requests and issues, not of project items. Instead, you may use the following mutations:
+>
+> * [addAssigneesToAssignable](/graphql/reference/mutations#addassigneestoassignable)
+> * [removeAssigneesFromAssignable](/graphql/reference/mutations#removeassigneesfromassignable)
+> * [addLabelsToLabelable](/graphql/reference/mutations#addlabelstolabelable)
+> * [removeLabelsFromLabelable](/graphql/reference/mutations#removelabelsfromlabelable)
+> * [updateIssue](/graphql/reference/mutations#updateissue)
+> * [updatePullRequest](/graphql/reference/mutations#updatepullrequest)
+> * [transferIssue](/graphql/reference/mutations#transferissue)
 
 ### Updating a single select field
 
@@ -655,7 +649,7 @@ The following example will update the value of a single select field for an item
 
 * `PROJECT_ID` - Replace this with the node ID of your project.
 * `ITEM_ID` - Replace this with the node ID of the item you want to update.
-* `FIELD_ID` -  Replace this with the ID of the single select field that you want to update.
+* `FIELD_ID` - Replace this with the ID of the single select field that you want to update.
 * `OPTION_ID` - Replace this with the ID of the desired single select option.
 
 {% curl %}
@@ -699,7 +693,7 @@ The following example will update the value of an iteration field for an item.
 
 * `PROJECT_ID` - Replace this with the node ID of your project.
 * `ITEM_ID` - Replace this with the node ID of the item you want to update.
-* `FIELD_ID` -  Replace this with the ID of the iteration field that you want to update.
+* `FIELD_ID` - Replace this with the ID of the iteration field that you want to update.
 * `ITERATION_ID` - Replace this with the ID of the desired iteration. This can be either an active or completed iteration.
 
 {% curl %}

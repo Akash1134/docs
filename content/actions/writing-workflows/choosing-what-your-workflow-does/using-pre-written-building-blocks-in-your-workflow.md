@@ -26,10 +26,10 @@ You can use pre-written building blocks, called actions, in your workflow. An ac
 
 Actions can be:
 
-* **Reusable**: actions can be used across different workflows and repositories, allowing you to avoid rewriting the same code.
-* **Pre-written**: many actions are available in the {% data variables.product.prodname_marketplace %}, covering a wide range of tasks like checking out code, setting up environments, running tests, and deploying applications.
-* **Configurable**: you can configure actions with inputs, outputs, and environment variables to tailor them to your specific needs.
-* **Community-driven**: you can create your own actions and share them with others or use actions developed by the community.
+* **Reusable:** actions can be used across different workflows and repositories, allowing you to avoid rewriting the same code.
+* **Pre-written:** many actions are available in the {% data variables.product.prodname_marketplace %}, covering a wide range of tasks like checking out code, setting up environments, running tests, and deploying applications.
+* **Configurable:** you can configure actions with inputs, outputs, and environment variables to tailor them to your specific needs.
+* **Community-driven:** you can create your own actions and share them with others or use actions developed by the community.
 
 The actions you use in your workflow can be defined in:
 
@@ -41,6 +41,8 @@ The actions you use in your workflow can be defined in:
 {% data variables.product.prodname_marketplace %} is a central location for you to find actions created by the {% data variables.product.prodname_dotcom %} community.{% ifversion fpt or ghec %} [{% data variables.product.prodname_marketplace %} page](https://github.com/marketplace/actions/) enables you to filter for actions by category. {% endif %}
 
 {% data reusables.actions.enterprise-marketplace-actions %}
+
+{% data reusables.actions.actions-marketplace-ghecom %}
 
 {% ifversion fpt or ghec %}
 
@@ -99,6 +101,10 @@ jobs:
         uses: {% data reusables.actions.action-setup-node %}
 ```
 
+{% ifversion ghec or ghes %}
+If {% ifversion ghec %}you're on {% data variables.enterprise.data_residency_site %}{% elsif ghes %}an enterprise owner has enabled access to actions on {% data variables.product.prodname_dotcom_the_website %}{% endif %}, you can use this syntax to reference actions either within your enterprise or on {% data variables.product.prodname_dotcom_the_website %}. {% data variables.product.prodname_actions %} will look for the action in your enterprise first, then fall back to {% data variables.product.prodname_dotcom_the_website %}.
+{% endif %}
+
 ### Referencing a container on Docker Hub
 
 If an action is defined in a published Docker container image on Docker Hub, you must reference the action with the `docker://{image}:{tag}` syntax in your workflow file. To protect your code and data, we strongly recommend you verify the integrity of the Docker container image from Docker Hub before using it in your workflow.
@@ -123,11 +129,8 @@ The creators of a community action have the option to use tags, branches, or SHA
 
 You will designate the version of the action in your workflow file. Check the action's documentation for information on their approach to release management, and to see which tag, branch, or SHA value to use.
 
-{% note %}
-
-**Note:** We recommend that you use a SHA value when using third-party actions. However, it's important to note {% data variables.product.prodname_dependabot %} will only create {% data variables.product.prodname_dependabot_alerts %} for vulnerable {% data variables.product.prodname_actions %} that use semantic versioning. For more information, see "[AUTOTITLE](/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions)" and "[AUTOTITLE](/code-security/dependabot/dependabot-alerts/about-dependabot-alerts)."
-
-{% endnote %}
+> [!NOTE]
+> We recommend that you use a SHA value when using third-party actions. However, it's important to note {% data variables.product.prodname_dependabot %} will only create {% data variables.product.prodname_dependabot_alerts %} for vulnerable {% data variables.product.prodname_actions %} that use semantic versioning. For more information, see "[AUTOTITLE](/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions)" and "[AUTOTITLE](/code-security/dependabot/dependabot-alerts/about-dependabot-alerts)."
 
 ### Using tags
 

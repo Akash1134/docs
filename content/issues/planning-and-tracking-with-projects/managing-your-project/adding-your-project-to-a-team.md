@@ -22,18 +22,15 @@ Teams are granted read permissions on any project they are added to. This permis
 {% data reusables.profile.access_org %}
 {% data reusables.user-settings.access_org %}
 {% data reusables.organizations.specific_team %}
-1. Click {% octicon "project" aria-hidden="true" %} **Projects**.
+1. Click **{% octicon "project" aria-hidden="true" %} Projects**.
 
    ![Screenshot of the main page for a team. In the horizontal navigation bar, the "Projects" tab is outlined in dark orange.](/assets/images/help/organizations/team-project-board-button.png)
 
 1. Click **Link a project**.
 1. In the search field, start typing the name of the project you want to add and then select the project in the list of matches.
 
-   {% note %}
-
-   **Note:** If this change will result in increased project permissions for the team's members, {% data variables.product.product_name %} will prompt you to confirm your choice.
-
-   {% endnote %}
+   > [!NOTE]
+   > If this change will result in increased project permissions for the team's members, {% data variables.product.product_name %} will prompt you to confirm your choice.
 
 ## Removing a project from a team
 

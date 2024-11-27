@@ -1,6 +1,7 @@
 ---
 title: Quickstart for writing on GitHub
 intro: 'Learn advanced formatting features by creating a README for your {% data variables.product.prodname_dotcom %} profile.'
+product: '{% data reusables.gated-features.markdown-ui %}'
 versions:
   fpt: '*'
   ghes: '*'
@@ -112,7 +113,7 @@ Hi, I'm Mona. You might recognize me as {% data variables.product.prodname_dotco
 
 ## Adding a collapsed section
 
-To keep your content tidy, you can use the `<details>` tag to create an expandible collapsed section.
+To keep your content tidy, you can use the `<details>` tag to create an expandable collapsed section.
 
 1. To create a collapsed section for the table you created, wrap your table in `<details>` tags like in the following example.
 

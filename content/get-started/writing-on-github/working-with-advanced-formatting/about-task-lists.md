@@ -1,6 +1,7 @@
 ---
 title: About task lists
 intro: 'You can use task lists to break the work for an issue or pull request into smaller tasks, then track the full set of work to completion.'
+product: '{% data reusables.gated-features.markdown-ui %}'
 redirect_from:
   - /github/managing-your-work-on-github/managing-your-work-with-issues-and-pull-requests/about-task-lists
   - /articles/about-task-lists
@@ -15,14 +16,6 @@ topics:
   - Pull requests
   - Issues
 ---
-
-{% ifversion projects-v2-tasklists %}
-{% note %}
-
-**Note:** For more information about the new iteration of tasklists, which is currently in beta, see "[AUTOTITLE](/issues/managing-your-tasks-with-tasklists/creating-a-tasklist)."
-
-{% endnote %}
-{% endif %}
 
 ## About task lists
 
@@ -51,11 +44,8 @@ If you add a task list to the body of an issue, the list has added functionality
 
 {% data reusables.repositories.task-list-markdown %}
 
-{% tip %}
-
-**Tip:** You cannot create task list items within closed issues or issues with linked pull requests.
-
-{% endtip %}
+> [!TIP]
+> You cannot create task list items within closed issues or issues with linked pull requests.
 
 ## Reordering tasks
 

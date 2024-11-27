@@ -51,15 +51,15 @@ For more information about the {% data variables.product.prodname_advisory_datab
 
 ### Glossary
 
-* **Vulnerable Version Range (VVR)**: the range of versions that are vulnerable to a particular software bug.
-* **Operator**: any symbol that indicates the boundary of a vulnerable version range.
-* **Open Source Vulnerability format (OSV)**: format that the {% data variables.product.prodname_advisory_database %} data strives to be compatible with.
+* **Vulnerable Version Range (VVR):** the range of versions that are vulnerable to a particular software bug.
+* **Operator:** any symbol that indicates the boundary of a vulnerable version range.
+* **Open Source Vulnerability format (OSV):** format that the {% data variables.product.prodname_advisory_database %} data strives to be compatible with.
 
 ### Version syntax
 
 * Smaller numbers are earlier versions than larger numbers. for example, `1.0.0` is a lower version than `2.0.0`
 * Earlier letters in the alphabet are earlier versions than later letters in the alphabet. For example, `2.0.0-a` is an earlier version than `2.0.0-b`.
-* Any letters that come after a number are considered part of a prerelease, so any versions with letters after the numbers are earlier versions than numbers without letters in the version number. For example,  `2.0.0-alpha`, `2.0.0-beta`, and `2.0.0-rc` are earlier than `2.0.0`.
+* Any letters that come after a number are considered part of a prerelease, so any versions with letters after the numbers are earlier versions than numbers without letters in the version number. For example, `2.0.0-alpha`, `2.0.0-beta`, and `2.0.0-rc` are earlier than `2.0.0`.
 * A fixed version cannot be smaller than the largest number in the VVR. For example, a vulnerable version is released and the maintainer recommends downgrading. The maintainer cannot label that lower version as a fixed or patched version in the `Fixed` field because that version is smaller than the vulnerable version.
 
 ### Supported operators
@@ -87,11 +87,8 @@ For examples showing how affected versions are defined in some existing advisori
   * Each operator sequence must be specified as the operator, a single space, and then the version. For more information about valid operators, see [Supported operators](#supported-operators) above.
   * The version must begin with a number followed by any number of numbers, letters, dots, dashes, or underscores (anything other than a space or comma). For more information about version formatting, see [Version syntax](#version-syntax) above.
 
-   {% note %}
-
-   **Note:** Affected version strings cannot contain leading or trailing spaces.
-
-   {% endnote %}
+   > [!NOTE]
+   > Affected version strings cannot contain leading or trailing spaces.
 
 * Upper-bound operators can be inclusive or exclusive, i.e. `<=` or `<`, respectively.
 * Lower-bound operators can be inclusive or exclusive, i.e. `>=` or `>`, respectively. However, if you publish your repository advisory, and we graduate your repository advisory into a global advisory, a different rule applies: lower-bound strings can only be inclusive, i.e. `>=`. The exclusive lower bound operator (`>`) is only allowed when the version is `0`, for example `> 0`.
@@ -101,13 +98,10 @@ For examples showing how affected versions are defined in some existing advisori
    * Do not use a space between a number and a comma in `>= lower bound, <= upper bound`.
    * Use a space between a comma and the upper bound operator.
 
-  {% note %}
-
-  **Notes:** The lower-bound limitation:
-  * Is due to incompatibilities with the OSV schema.
-  * Only applies when you make a suggestion on an existing advisory in the {% data variables.product.prodname_advisory_database %}.
-
-  {% endnote %}
+  > [!NOTE]
+  > The lower-bound limitation:
+  > * Is due to incompatibilities with the OSV schema.
+  > * Only applies when you make a suggestion on an existing advisory in the {% data variables.product.prodname_advisory_database %}.
 
 * You cannot specify multiple affected version ranges in the same field, such as `> 2.0, < 2.3, > 3.0, < 3.2`.To specify more than one range, you must create a new **Affected products** section for each range, by clicking the **+ Add another affected product** button.
 
@@ -132,7 +126,7 @@ This is because, if a fixed version is ever released, users of the fixed version
 ### Specifying only one affected version
 
 * `= n` for the single affected version
-* Keep in mind that the `=` will not automatically include any pre-releases, alpha, or beta versions, _only_ the version specified.
+* Keep in mind that the `=` will not automatically include any public or private previews, _only_ the version specified.
 
 ### Common errors
 

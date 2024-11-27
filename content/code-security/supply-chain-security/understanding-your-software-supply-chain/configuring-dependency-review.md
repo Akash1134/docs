@@ -2,6 +2,7 @@
 title: Configuring dependency review
 intro: You can use dependency review to catch vulnerabilities before they are added to your project.
 shortTitle: Configure dependency review
+permissions: '{% data reusables.permissions.security-repo-enable %}'
 versions:
   fpt: '*'
   ghes: '*'
@@ -53,7 +54,7 @@ Dependency review is available when dependency graph is enabled for the instance
 
 {% data reusables.dependency-review.org-level-enforcement %}
 
-Here is a list of common configuration options.  For more information, and a full list of options, see [Dependency Review](https://github.com/marketplace/actions/dependency-review) on the {% data variables.product.prodname_marketplace %}.
+Here is a list of common configuration options. For more information, and a full list of options, see [Dependency Review](https://github.com/marketplace/actions/dependency-review) on the {% data variables.product.prodname_marketplace %}.
 
 | Option | Required | Usage |
 |------------------|-------------------------------|--------|
@@ -71,11 +72,9 @@ Here is a list of common configuration options.  For more information, and a ful
 | `external-repo-token` | {% octicon "x" aria-label="Optional" %} | Specifies a token for fetching the configuration file, if the file resides in a private external repository. The token must have read access to the repository.|
 
 {% ifversion dependency-review-action-licenses %}
-{% tip %}
 
-**Tip:** The  `allow-licenses` and  `deny-licenses` options are mutually exclusive.
-
-{% endtip %}
+> [!TIP]
+> The `allow-licenses` and `deny-licenses` options are mutually exclusive.
 
 ## Configuring the {% data variables.dependency-review.action_name %}
 
@@ -177,8 +176,8 @@ Notice that all of the examples use a short version number for the action (`v3`)
           # ([String]). Representing a path to a configuration file local to the repository or in an external repository.
           # Possible values: An absolute path to a local file or an external file.
           config-file: './.github/dependency-review-config.yml'
-          # Syntax for an external file: OWNER/REPOSITORY/FILENAME@BRANCH
-          config-file: 'github/octorepo/dependency-review-config.yml@main'
+          # Optional alternative syntax for an external file: OWNER/REPOSITORY/FILENAME@BRANCH (uncomment if preferred)
+          # config-file: 'github/octorepo/dependency-review-config.yml@main'
 
           # ([Token]) Use if your configuration file resides in a private external repository.
           # Possible values: Any GitHub token with read access to the private external repository.
