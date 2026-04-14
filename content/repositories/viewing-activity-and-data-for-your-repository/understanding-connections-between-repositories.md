@@ -17,7 +17,6 @@ redirect_from:
 versions:
   fpt: '*'
   ghes: '*'
-  ghae: '*'
   ghec: '*'
 topics:
   - Repositories
@@ -28,33 +27,32 @@ shortTitle: Connections between repositories
 
 The network graph displays the branch history of the entire repository network, including fork branches. This graph is a timeline of the most recent commits, and shows up to 100 of the most recently pushed-to branches. The first row references the date and the first column references the branch owner. Use arrow keys or other keyboard shortcuts to more easily navigate the graph. They are provided in the “Keyboard shortcuts available” pop up under the graph.
 
+![Screenshot of the repository network graph.](/assets/images/help/graphs/repo-network-graph.png)
 
-![Screenshot of the repository network graph.](/assets/images/help/graphs/repo_network_graph.png)
-
-{% tip %}
-
-**Tip:** To see older branches, click and drag within the graph.
-
-{% endtip %}
+> [!TIP]
+> To see older branches, click and drag within the graph.
 
 ### Accessing the network graph
 
 {% data reusables.repositories.navigate-to-repo %}
 {% data reusables.repositories.accessing-repository-graphs %}
-3. In the left sidebar, click **Network**.
-![Screenshot of the left sidebar. The "Network" tab is highlighted with a dark orange outline.](/assets/images/help/graphs/network_tab.png)
+1. In the left sidebar, click **Network**.
+![Screenshot of the left sidebar. The "Network" tab is highlighted with a dark orange outline.](/assets/images/help/graphs/network-tab.png)
 
 ## Listing the forks of a repository
 
-The{% ifversion repositories-forks-page-improvement %} forks page {% else %} Members graph {% endif %} lists the forks of a repository. {% ifversion repositories-forks-page-improvement %}For each fork, you can see:
- - how many times the fork has been starred
- - the number of direct forks (of the fork)
- - the number of open issues
- - the number of open pull requests
- - when the fork was last updated (that is, the last push to any branch)
- - when the fork was created
+The {% ifversion repositories-forks-page-improvement %} forks page {% else %} Members graph {% endif %} lists the forks of a repository. {% ifversion repositories-forks-page-improvement %} For each fork, you can see:
+
+* How many times the fork has been starred
+* The number of direct forks (of the fork)
+* The number of open issues
+* The number of open pull requests
+* When the fork was last updated (that is, the last push to any branch)
+* When the fork was created
 
 You can filter the list of forks to display active, inactive, starred, or archived forks, or to only display forks that have been updated within a specified time period (up to a period of five years). To view the most useful or most active forks, you can sort the list of forks by most starred forks or most recently updated forks, or by the number of open issues or open pull requests.
+
+If you want to preserve the filters you have selected, you can save your filter and sort selections as the default so that any forks page you view, in any repository, will be filtered the same way.
 
 {% else %}
 
@@ -82,6 +80,10 @@ Forks are listed alphabetically by the organization or username of the person wh
 1. Optionally, to sort the list by most starred forks, most recently updated forks, most open issues, or most open pull requests, click **Sort**, then choose an option from the dropdown menu.
 
    ![Screenshot of the forks page with filter and sort options shown. The dropdown menu, titled "Sort", is highlighted with an orange outline.](/assets/images/help/graphs/repository-forks-page-sort-dropdown.png)
+
+1. Optionally, to preserve the filter values you have selected as the default filters for any time you view a forks page, click **Save Defaults**. If the currently selected filters are already the defaults, the button will be disabled and labeled as **Defaults Saved**.
+
+   ![Screenshot of the forks page with filter and sort options shown. The "Defaults saved" button, which is disabled because the defaults are already saved, is highlighted with an orange outline."](/assets/images/help/graphs/repository-forks-page-save-defaults-button.png)
 
 {% endif %}
 

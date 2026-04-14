@@ -1,10 +1,11 @@
 ---
-title: Team synchronization
+title: REST API endpoints for team synchronization
+shortTitle: Team synchronization
 intro: >-
   Use the REST API to manage connections between {% data
   variables.product.product_name %} teams and external identity provider (IdP)
   groups.
-versions:
+versions: # DO NOT MANUALLY EDIT. CHANGES WILL BE OVERWRITTEN BY A 🤖
   ghec: '*'
 topics:
   - API
@@ -18,11 +19,7 @@ To use these endpoints, the authenticated user must be a team maintainer or an o
 
 You can manage {% data variables.product.product_name %} team members through your IdP with team synchronization. Team synchronization must be enabled to use these endpoints. For more information, see "[AUTOTITLE](/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/managing-team-synchronization-for-your-organization)."
 
-{% note %}
-
-**Note:** These endpoints cannot be used with {% data variables.product.prodname_emus %}. To learn more about managing an {% data variables.enterprise.prodname_emu_org %}, see "[AUTOTITLE](/enterprise-cloud@latest/rest/teams/external-groups)".
-
-{% endnote %}
-
+> [!NOTE]
+> These endpoints cannot be used with {% data variables.product.prodname_emus %}. To learn more about managing an {% data variables.enterprise.prodname_emu_org %}, see "[AUTOTITLE](/enterprise-cloud@latest/rest/teams/external-groups)".
 
 <!-- Content after this section is automatically generated -->

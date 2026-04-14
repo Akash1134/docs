@@ -1,10 +1,10 @@
 ---
 title: Using keywords in issues and pull requests
 intro: Use keywords to link an issue and pull request or to mark an issue or pull request as a duplicate.
+product: '{% data reusables.gated-features.markdown-ui %}'
 versions:
   fpt: '*'
   ghes: '*'
-  ghae: '*'
   ghec: '*'
 redirect_from:
   - /github/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests
